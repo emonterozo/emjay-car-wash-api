@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Asia/Manila",
-  "schedule": ["before 6am on Monday"],
+  "schedule": ["* 6-9 * * 1"],
   "labels": ["dependencies"],
   "dependencyDashboard": true,
   "rangeStrategy": "auto",

@@ -1,19 +1,9 @@
-name: Renovate
+name: Renovate Dependency Bot
 
 on:
   schedule:
     - cron: "0 22 * * 0" # Mondays 06:00 Philippine time
   workflow_dispatch:
-    inputs:
-      logLevel:
-        description: "Log level"
-        type: choice
-        options: [info, debug]
-        default: info
-      dryRun:
-        description: "Dry run (no issues or PRs)"
-        type: boolean
-        default: false
 
 concurrency:
   group: renovate
@@ -27,12 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Run Renovate
+      - name: Run Renovate Dependency Bot
         uses: renovatebot/github-action@v48.0.0
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
         env:
-          LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
-          RENOVATE_REPOSITORIES: ${{ github.repository }} # this repo only
+          LOG_LEVEL: info
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
           RENOVATE_ONBOARDING: "false"
-          RENOVATE_DRY_RUN: ${{ inputs.dryRun && 'full' || '' }}

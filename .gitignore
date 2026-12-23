@@ -6,3 +6,9 @@ coverage
 
 *.http
 .vercel
+/.idea/inspectionProfiles/Project_Default.xml
+/.idea/.gitignore
+/.idea/emjay-car-wash-api.iml
+/.idea/modules.xml
+/.idea/prettier.xml
+/.idea/vcs.xml

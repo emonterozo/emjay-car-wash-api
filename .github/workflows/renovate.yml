@@ -1,0 +1,23 @@
+name: Renovate Dependency Bot
+
+on:
+  schedule:
+    - cron: '0 20 * * 0'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    name: Run Renovate Dependency Bot
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Renovate Dependency Bot
+        uses: renovatebot/github-action@v48.0.3
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          LOG_LEVEL: info
